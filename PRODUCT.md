@@ -48,5 +48,6 @@
 ## Assumptions and unknowns
 
 - Unknown: 유료화 여부.
-- Unknown: 건강 기록을 어디에 어떻게 저장할지에 대한 개인정보 원칙.
+- Unknown: 건강 기록의 개인정보 처리 원칙(보관 기간, 내보내기, 탈퇴 시 삭제). 저장 위치와 접근 범위는 `docs/decisions/health-record-storage.md`에서 정했다.
 - Unknown: 제품 이름.
+- Unknown: 성공 신호를 무엇으로 어떻게 잴지. 첫 출시(2026-12-10)에서 28일이 지난 뒤 정한다.
