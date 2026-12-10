@@ -25,7 +25,7 @@ export function HomeScreen({ email, records, conditions, focusDate }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-[560px] flex-col gap-4 px-4 pt-4 text-sm">
       <header className="flex items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">투여 기록</h1>
+        <h1 className="text-xl font-semibold">맞은자로</h1>
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-xs text-muted-foreground">{email}</span>
           <LogoutButton />

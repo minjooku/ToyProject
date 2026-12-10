@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "투여 기록",
+  title: "맞은자로",
   description: "마운자로 주 1회 투여일과 부위를 기록하고 다음 투여를 안내합니다.",
 };
 
