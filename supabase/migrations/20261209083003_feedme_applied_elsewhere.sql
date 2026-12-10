@@ -1,0 +1,2 @@
+-- Placeholder: this version was applied to the shared Supabase project by the Feedme app.
+-- It is listed here only so this repository's migration history matches the remote. Do not add SQL.
