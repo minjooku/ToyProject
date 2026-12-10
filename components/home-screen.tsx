@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { DoseCalendar } from '@/components/dose-calendar'
-import { DoseNotice } from '@/components/dose-notice'
+import { DoseDoneNotice, DoseNotice } from '@/components/dose-notice'
 import { LogoutButton } from '@/components/logout-button'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -55,7 +55,11 @@ function HomeBody({
 
   return (
     <>
-      <DoseNotice notice={summary.notice} />
+      {summary.notice ? (
+        <DoseNotice notice={summary.notice} />
+      ) : (
+        summary.roundDone && summary.nextDate && <DoseDoneNotice nextDate={summary.nextDate} />
+      )}
 
       <Card>
         <CardContent className="flex flex-col gap-3">
@@ -127,7 +131,7 @@ function DayDetail({
     router.refresh()
   }
 
-  const box = 'flex flex-col gap-2 border bg-card p-3'
+  const box = 'flex flex-col gap-2 rounded-xl border bg-card p-3'
 
   if (record) {
     return (
@@ -202,7 +206,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: React
 
 function SummaryStats({ summary, today }: { summary: DoseSummary; today: string }) {
   const { last, nextDate, roundDone, candidateSite } = summary
-  const grid = 'grid grid-cols-2 gap-px border bg-border'
+  const grid = 'grid grid-cols-2 gap-px overflow-hidden rounded-2xl border bg-border'
 
   if (!last || !nextDate) {
     return (
