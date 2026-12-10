@@ -40,7 +40,7 @@ test('증량 주간 안내는 직전 증량 주의 증상 일수를 덧붙인다
         toMg: 5,
         loggedDays: 5,
         counts: [
-          { label: '구역', days: 3 },
+          { label: '메스꺼움', days: 3 },
           { label: '식욕 감소', days: 2 },
           { label: '붓기', days: 1 },
         ],
@@ -50,7 +50,7 @@ test('증량 주간 안내는 직전 증량 주의 증상 일수를 덧붙인다
   expect(screen.getByText('이번 주부터 용량이 올랐어요 (5mg → 7.5mg)')).toBeInTheDocument()
   expect(screen.getByText('출처: 마운자로 제품설명서')).toBeInTheDocument()
   expect(
-    screen.getByText('2.5mg → 5mg으로 올린 주에는 구역 3일, 식욕 감소 2일, 붓기 1일을 기록했어요.'),
+    screen.getByText('2.5mg → 5mg으로 올린 주에는 메스꺼움 3일, 식욕 감소 2일, 붓기 1일을 기록했어요.'),
   ).toBeInTheDocument()
 })
 

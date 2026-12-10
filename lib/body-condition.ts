@@ -1,5 +1,5 @@
 // Daily body condition records (docs/specs/body-condition-log/spec.md).
-// Symptom labels follow the Mounjaro label wording (e.g. "구역", not "메스꺼움").
+// "메스꺼움" is the plain-language name for the label's "구역", chosen by the user.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -19,7 +19,7 @@ export const SITE_REACTIONS = ['itching', 'swelling', 'redness', 'bruising', 'pa
 export type SiteReaction = (typeof SITE_REACTIONS)[number]
 
 export const GI_LABEL: Record<GiSymptom, string> = {
-  nausea: '구역',
+  nausea: '메스꺼움',
   vomiting: '구토',
   diarrhea: '설사',
   constipation: '변비',

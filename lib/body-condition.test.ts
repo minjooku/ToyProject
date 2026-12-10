@@ -71,7 +71,7 @@ describe('previousWeight', () => {
 
 describe('conditionSummary', () => {
   test('기록된 항목만 보여 주고 증상이 없으면 증상 없음을 붙인다', () => {
-    expect(conditionSummary(cond('2026-12-01', { waterCups: 3, giSymptoms: ['nausea'] }))).toEqual(['물 3컵', '구역'])
+    expect(conditionSummary(cond('2026-12-01', { waterCups: 3, giSymptoms: ['nausea'] }))).toEqual(['물 3컵', '메스꺼움'])
     expect(
       conditionSummary(cond('2026-12-08', { weightKg: 72.3, waterCups: 5, siteReactions: ['itching'] })),
     ).toEqual(['체중 72.3kg', '물 5컵', '부위 반응: 가려움'])
@@ -102,7 +102,7 @@ describe('escalationRecap', () => {
       toMg: 5,
       loggedDays: 5,
       counts: [
-        { label: '구역', days: 3 },
+        { label: '메스꺼움', days: 3 },
         { label: '식욕 감소', days: 2 },
         { label: '붓기', days: 1 },
       ],
