@@ -10,15 +10,16 @@ import { LogoutButton } from '@/components/logout-button'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { type BodyCondition, conditionSummary, escalationRecap } from '@/lib/body-condition'
 import { SITE_LABEL, formatDose, formatKoreanDate } from '@/lib/dose-records'
 import { type DoseRecord, type DoseSummary, daysBetween, summarize } from '@/lib/dose-schedule'
 import { createClient } from '@/lib/supabase/client'
 import { useToday } from '@/lib/use-today'
 import { cn } from '@/lib/utils'
 
-type Props = { email: string; records: DoseRecord[]; focusDate: string | null }
+type Props = { email: string; records: DoseRecord[]; conditions: BodyCondition[]; focusDate: string | null }
 
-export function HomeScreen({ email, records, focusDate }: Props) {
+export function HomeScreen({ email, records, conditions, focusDate }: Props) {
   const clock = useToday()
 
   return (
@@ -31,7 +32,13 @@ export function HomeScreen({ email, records, focusDate }: Props) {
         </div>
       </header>
       {clock ? (
-        <HomeBody records={records} today={clock.today} now={clock.now} focusDate={focusDate} />
+        <HomeBody
+          records={records}
+          conditions={conditions}
+          today={clock.today}
+          now={clock.now}
+          focusDate={focusDate}
+        />
       ) : (
         <p className="text-muted-foreground">불러오는 중…</p>
       )}
@@ -41,11 +48,13 @@ export function HomeScreen({ email, records, focusDate }: Props) {
 
 function HomeBody({
   records,
+  conditions,
   today,
   now,
   focusDate,
 }: {
   records: DoseRecord[]
+  conditions: BodyCondition[]
   today: string
   now: Date
   focusDate: string | null
@@ -56,7 +65,10 @@ function HomeBody({
   return (
     <>
       {summary.notice ? (
-        <DoseNotice notice={summary.notice} />
+        <DoseNotice
+          notice={summary.notice}
+          recap={summary.notice.kind === 'escalation' ? escalationRecap(records, conditions) : null}
+        />
       ) : (
         summary.roundDone && summary.nextDate && <DoseDoneNotice nextDate={summary.nextDate} />
       )}
@@ -65,6 +77,7 @@ function HomeBody({
         <CardContent className="flex flex-col gap-3">
           <DoseCalendar
             records={records}
+            conditions={conditions}
             today={today}
             nextDate={summary.nextDate}
             selected={selected}
@@ -80,6 +93,9 @@ function HomeBody({
               nextDate={summary.nextDate}
               onDeleted={() => setSelected(null)}
             />
+          )}
+          {selected && selected <= today && (
+            <ConditionDetail date={selected} condition={conditions.find((c) => c.date === selected) ?? null} />
           )}
         </CardContent>
       </Card>
@@ -188,6 +204,31 @@ function DayDetail({
       <div>
         <Link href={`/record?date=${date}`} className={buttonVariants({ variant: 'outline' })}>
           이 날짜로 기록하기
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+function ConditionDetail({ date, condition }: { date: string; condition: BodyCondition | null }) {
+  return (
+    <section
+      className="flex flex-col gap-2 border border-l-4 border-l-emerald-600 bg-card p-3"
+      aria-label={`${formatKoreanDate(date)} 몸 상태`}
+    >
+      <strong>{formatKoreanDate(date)} 몸 상태</strong>
+      {condition ? (
+        <p className="flex flex-wrap gap-x-3 gap-y-1">
+          {conditionSummary(condition).map((part) => (
+            <span key={part}>{part}</span>
+          ))}
+        </p>
+      ) : (
+        <p className="text-muted-foreground">이날 몸 상태 기록이 없어요.</p>
+      )}
+      <div>
+        <Link href={`/condition?date=${date}`} className={buttonVariants({ variant: 'outline' })}>
+          {condition ? '몸 상태 수정' : '이 날짜로 몸 상태 기록하기'}
         </Link>
       </div>
     </section>
