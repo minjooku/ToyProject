@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { MalangNotice } from '@/components/malang-notice'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -38,10 +38,9 @@ export function LoginForm() {
   return (
     <form onSubmit={handleLogin} className="flex flex-col gap-4">
       {error && (
-        <Alert variant="destructive" className="border-l-4 border-l-destructive">
-          <AlertTitle>{error}</AlertTitle>
-          <AlertDescription>다시 확인한 뒤 입력해 주세요.</AlertDescription>
-        </Alert>
+        <MalangNotice tone="danger" role="alert" title={error}>
+          한 번만 다시 확인해 주실래요?
+        </MalangNotice>
       )}
       <div className="grid gap-1.5">
         <Label htmlFor="email">이메일</Label>

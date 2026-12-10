@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { BodySiteMap } from '@/components/body-site-map'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { MalangNotice, NoticeSource } from '@/components/malang-notice'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -175,7 +175,7 @@ function RecordFields({
                   : '아직 안 맞음'}
               </>
             ) : (
-              '그림의 동그라미를 눌러 부위를 고르세요'
+              '그림에서 동그라미를 눌러 부위를 골라 주세요'
             )}
           </span>
         </div>
@@ -191,7 +191,7 @@ function RecordFields({
                 aria-pressed={isSel}
                 onClick={() => setSite(s)}
                 className={cn(
-                  'flex min-h-[58px] flex-col gap-0.5 border bg-background p-2.5 text-left',
+                  'flex min-h-[58px] flex-col gap-0.5 rounded-xl border bg-background p-2.5 text-left',
                   isCand && !isSel && 'border-2 border-primary',
                   isSel && 'border-primary bg-primary text-primary-foreground',
                 )}
@@ -214,40 +214,31 @@ function RecordFields({
       </div>
 
       {sameDay && (
-        <Alert className="border-l-4 border-l-amber-500">
-          <AlertTitle>{formatKoreanDate(date)}에는 이미 기록이 있어요</AlertTitle>
-          <AlertDescription>
-            {formatDose(sameDay.doseMg)}, {SITE_LABEL[sameDay.site]}. 그 기록을 고치려면 홈 캘린더에서 날짜를 눌러
-            수정해 주세요.
-          </AlertDescription>
-        </Alert>
+        <MalangNotice tone="warn" title={`앗, ${formatKoreanDate(date)}에는 이미 기록이 있어요`}>
+          {formatDose(sameDay.doseMg)}, {SITE_LABEL[sameDay.site]}. 그 기록을 고치려면 홈 캘린더에서 날짜를 눌러
+          수정해 주세요.
+        </MalangNotice>
       )}
 
-      {error && (
-        <Alert variant="destructive" className="border-l-4 border-l-destructive">
-          <AlertTitle>{error}</AlertTitle>
-        </Alert>
-      )}
+      {error && <MalangNotice tone="danger" role="alert" title={error} />}
 
       {!sameDay && near && confirmNear ? (
-        <Alert variant="destructive" className="border-l-4 border-l-destructive">
-          <AlertTitle>
-            {formatKoreanDate(near.doseDate)} 투여와 {Math.abs(daysBetween(near.doseDate, date))}일밖에 떨어져 있지
-            않아요
-          </AlertTitle>
-          <AlertDescription>
-            제품설명서에서는 두 번의 투여 사이에 최소 3일(72시간)을 두도록 안내해요. 날짜를 다시 확인해 주세요.
-            <p className="mt-1 text-xs text-muted-foreground">{LABEL_SOURCE}</p>
-            <div className="mt-2 flex gap-2">
+        <MalangNotice
+          tone="danger"
+          role="alert"
+          title={`잠깐만요! ${formatKoreanDate(near.doseDate)} 투여와 ${Math.abs(daysBetween(near.doseDate, date))}일밖에 떨어져 있지 않아요`}
+        >
+          제품설명서에서는 두 번의 투여 사이에 최소 3일(72시간)을 두도록 안내해요. 날짜를 다시 확인해 주세요.
+          <NoticeSource>{LABEL_SOURCE}</NoticeSource>
+          <div className="mt-2 flex gap-2">
               <Button variant="outline" onClick={() => setConfirmNear(false)} disabled={saving}>
                 취소
               </Button>
               <Button variant="destructive" onClick={() => void commit()} disabled={saving}>
                 {saving ? '저장하는 중…' : '그래도 저장'}
               </Button>
-            </div>
-          </AlertDescription>
-        </Alert>
+          </div>
+        </MalangNotice>
       ) : (
         <div className="sticky bottom-0 border-t bg-background pt-3 pb-4">
           <Button size="lg" className="h-auto min-h-10 w-full whitespace-normal" disabled={!canSave} onClick={onSave}>

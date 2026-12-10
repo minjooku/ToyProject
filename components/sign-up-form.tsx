@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-import { Alert, AlertTitle } from '@/components/ui/alert'
+import { MalangNotice } from '@/components/malang-notice'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -52,9 +52,7 @@ export function SignUpForm() {
   return (
     <form onSubmit={handleSignUp} className="flex flex-col gap-4">
       {error && (
-        <Alert variant="destructive" className="border-l-4 border-l-destructive">
-          <AlertTitle>{error}</AlertTitle>
-        </Alert>
+        <MalangNotice tone="danger" role="alert" title={error} />
       )}
       <div className="grid gap-1.5">
         <Label htmlFor="email">이메일</Label>

@@ -70,15 +70,17 @@ export function DoseCalendar({ records, today, nextDate, selected, initialMonth,
               aria-label={`${month.m + 1}월 ${i + 1}일${record ? `, ${formatDose(record.doseMg)} 투여` : ''}${isNext ? ', 다음 투여 예정일' : ''}${date === today ? ', 오늘' : ''}`}
               onClick={() => onSelect(date)}
               className={cn(
-                'flex min-h-[52px] flex-col items-center gap-0.5 border border-transparent px-0.5 py-1 text-[13px]',
+                'flex min-h-[52px] flex-col items-center gap-0.5 rounded-xl border border-transparent px-0.5 py-1 text-[13px]',
                 date > today && 'text-muted-foreground',
                 isNext && 'border-dashed border-primary',
                 selected === date && 'bg-accent',
               )}
             >
-              <span className={cn(date === today && 'bg-foreground px-1.5 text-background')}>{i + 1}</span>
+              <span className={cn(date === today && 'rounded-full bg-primary px-1.5 text-primary-foreground')}>
+                {i + 1}
+              </span>
               {record && (
-                <span className="bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                <span className="rounded-full bg-primary/10 px-1.5 text-[10px] font-bold text-primary">
                   {formatDose(record.doseMg)}
                 </span>
               )}
@@ -88,15 +90,15 @@ export function DoseCalendar({ records, today, nextDate, selected, initialMonth,
       </div>
       <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
         <span className="flex items-center gap-1">
-          <i className="inline-block size-2.5 bg-primary" />
+          <i className="inline-block size-2.5 rounded-full border border-primary bg-primary/10" />
           투여한 날
         </span>
         <span className="flex items-center gap-1">
-          <i className="inline-block size-2.5 border border-dashed border-primary" />
+          <i className="inline-block size-2.5 rounded-sm border border-dashed border-primary" />
           다음 투여 예정일
         </span>
         <span className="flex items-center gap-1">
-          <i className="inline-block size-2.5 bg-foreground" />
+          <i className="inline-block size-2.5 rounded-full bg-primary" />
           오늘
         </span>
       </div>
