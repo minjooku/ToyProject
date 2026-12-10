@@ -1,5 +1,6 @@
 import { MalangNotice, NoticeSource } from '@/components/malang-notice'
 import { LABEL_SOURCE, SITE_LABEL, formatDose, formatKoreanDate } from '@/lib/dose-records'
+import type { EscalationRecap } from '@/lib/body-condition'
 import type { Notice } from '@/lib/dose-schedule'
 
 function formatRemaining(ms: number): string {
@@ -7,7 +8,15 @@ function formatRemaining(ms: number): string {
   return `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`
 }
 
-export function DoseNotice({ notice }: { notice: Notice | null }) {
+function RecapLine({ recap }: { recap: EscalationRecap }) {
+  const change = `${formatDose(recap.fromMg)} → ${formatDose(recap.toMg)}으로 올린 주에는`
+  const text = recap.counts.length
+    ? `${change} ${recap.counts.map((c) => `${c.label} ${c.days}일`).join(', ')}을 기록했어요.`
+    : `${change} 몸 상태를 ${recap.loggedDays}일 기록했고, 증상이나 부위 반응은 없었어요.`
+  return <p className="mt-2 bg-muted px-2.5 py-2 text-foreground">{text}</p>
+}
+
+export function DoseNotice({ notice, recap = null }: { notice: Notice | null; recap?: EscalationRecap | null }) {
   if (!notice) return null
 
   switch (notice.kind) {
@@ -50,6 +59,7 @@ export function DoseNotice({ notice }: { notice: Notice | null }) {
           제품설명서에 따르면 메스꺼움, 설사, 구토 같은 위장관 부작용은 용량을 올리는 시기에 더 흔하게
           나타났어요.
           <NoticeSource>{LABEL_SOURCE}</NoticeSource>
+          {recap && <RecapLine recap={recap} />}
         </MalangNotice>
       )
   }
